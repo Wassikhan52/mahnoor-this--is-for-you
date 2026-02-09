@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نور کے نام - معافی نامہ ❤️</title>
+    
+    <!-- Jameel Noori Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a2a, #1a1a4a, #2d2d5a);
+            color: #fff;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            line-height: 1.8;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+            margin-top: 20px;
+        }
+
+        .noor-name {
+            font-size: 5.5rem;
+            font-weight: 700;
+            color: #ff4081;
+            text-shadow: 
+                0 0 20px #ff4081,
+                0 0 40px #ff4081,
+                0 0 60px #ff4081,
+                0 0 80px #ff4081;
+            margin-bottom: 15px;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px #ff4081; }
+            100% { text-shadow: 0 0 40px #ff4081, 0 0 60px #ff4081; }
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            color: #ffcc80;
+            margin-bottom: 10px;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Message Boxes */
+        .message-box {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px auto;
+            border: 2px solid rgba(255, 64, 129, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .message-box:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 64, 129, 0.6);
+            box-shadow: 0 20px 40px rgba(255, 64, 129, 0.3);
+        }
+
+        .message-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff4081, #ff9100);
+        }
+
+        .message-title {
+            color: #ffcc80;
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 2px dashed rgba(255, 204, 128, 0.3);
+            padding-bottom: 10px;
+        }
+
+        .message-title i {
+            color: #ff4081;
+            font-size: 2rem;
+        }
+
+        .message-text {
+            font-size: 1.8rem;
+            text-align: justify;
+            color: #e6e6e6;
+        }
+
+        .highlight {
+            color: #ffcc80;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 204, 128, 0.5);
+        }
+
+        /* GIF Section */
+        .gif-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .gif-box {
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid #ff4081;
+            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.4);
+            transition: all 0.3s;
+            height: 280px;
+        }
+
+        .gif-box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 64, 129, 0.6);
+        }
+
+        .gif-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Interactive Heart */
+        .heart-section {
+            text-align: center;
+            margin: 60px 0;
+            padding: 40px;
+            background: rgba(255, 64, 129, 0.1);
+            border-radius: 30px;
+            border: 2px dashed #ff4081;
+        }
+
+        #heart-btn {
+            background: none;
+            border: none;
+            font-size: 8rem;
+            color: #ff4081;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: heartbeat 1.5s infinite;
+            filter: drop-shadow(0 0 20px rgba(255, 64, 129, 0.7));
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        #heart-btn:hover {
+            animation: none;
+            transform: scale(1.2);
+            color: #ff9100;
+        }
+
+        #heart-message {
+            margin-top: 30px;
+            font-size: 2rem;
+            color: #ffcc80;
+            opacity: 0;
+            transition: opacity 0.5s;
+            min-height: 80px;
+        }
+
+        /* Apology Button */
+        .apology-section {
+            text-align: center;
+            margin: 70px 0;
+        }
+
+        .apology-btn {
+            background: linear-gradient(45deg, #ff4081, #ff9100);
+            color: white;
+            border: none;
+            padding: 25px 60px;
+            font-size: 2.2rem;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 15px 35px rgba(255, 64, 129, 0.5);
+            font-weight: bold;
+            font-family: 'Noto Nastaliq Urdu', serif;
+            letter-spacing: 1px;
+        }
+
+        .apology-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 45px rgba(255, 64, 129, 0.7);
+            background: linear-gradient(45deg, #ff9100, #ff4081);
+        }
+
+        /* 3D Scene */
+        #scene-3d {
+            width: 100%;
+            height: 400px;
+            margin: 60px 0;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 3px solid rgba(255, 64, 129, 0.4);
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 80px;
+            color: #bbbbbb;
+            border-top: 2px solid rgba(255, 64, 129, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .signature {
+            font-size: 2.5rem;
+            color: #ffcc80;
+            margin-top: 20px;
+            font-style: italic;
+        }
+
+        /* Floating Elements */
+        .floating-heart {
+            position: fixed;
+            font-size: 30px;
+            color: rgba(255, 64, 129, 0.3);
+            z-index: -1;
+            animation: floatUp 20s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .noor-name { font-size: 4rem; }
+            .subtitle { font-size: 1.5rem; }
+            .message-title { font-size: 2rem; }
+            .message-text { font-size: 1.5rem; }
+            .gif-box { height: 220px; }
+            #heart-btn { font-size: 6rem; }
+            #heart-message { font-size: 1.6rem; }
+            .apology-btn { font-size: 1.8rem; padding: 20px 40px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Hearts -->
+    <div id="floating-hearts"></div>
+
+    <!-- Header -->
+    <div class="header">
+        <div class="noor-name">نـــور ❤️</div>
+        <div class="subtitle">میری زندگی کا حسین ترین تحفہ</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Message 1 -->
+        <div class="message-box">
+            <div class="message-title">
+                <i class="fas fa-heart"></i>
+                میرے محبوب نور کے نام
+            </div>
+            <div class="message-text">
+                آج میرے قلم سے جو کچھ <span class="highlight">نکل رہا ہے</span>، وہ میرے دل کی گہرائیوں سے آرہا ہے۔ تم <span class="highlight">نور ہو</span>، روشنی ہو، میری تاریک راتوں کا چاند ہو۔ میں نے نادانستی میں وہ <span class="highlight">غلطی</span> کی جس نے تمہیں دکھ دیا۔ یہ میرے لیے <span class="highlight">عذاب</span> سے کم نہیں کہ تمہاری آنکھوں میں آنسو دیکھوں۔
+            </div>
+        </div>
+
+        <!-- GIF Section with Best GIFs -->
+        <div class="gif-section">
+            <div class="gif-box">
+                <!-- Heart Love GIF -->
+                <img src="https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif" alt="دل والا GIF">
+            </div>
+            <div class="gif-box">
+                <!-- Romantic Couple GIF -->
+                <img src="https://media.giphy.com/media/26tknCqiJrBQG6DrC/giphy.gif" alt="محبت والا GIF">
+            </div>
+            <div class="gif-box">
+                <!-- Sorry GIF -->
+                <img src="https://media.giphy.com/media/l4pTdcifPZLpDjL5S/giphy.gif" alt="معافی والا GIF">
+            </div>
+            <div class="gif-box">
+                <!-- Love Birds GIF -->
+                <img src="https://media.giphy.com/media/3o7abldj0b3rxrZUxW/giphy.gif" alt="پرندے والا GIF">
+            </div>
+            <div class="gif-box">
+                <!-- Heart Flowers GIF -->
+                <img src="https://media.giphy.com/media/5GoVLqeAOo6PK/giphy.gif" alt="پھول والا GIF">
+            </div>
+            <div class="gif-box">
+                <!-- Cute Love GIF -->
+                <img src="https://media.giphy.com/media/11sBLVxNs7v6WA/giphy.gif" alt="پیارا GIF">
+            </div>
+        </div>
+
+        <!-- Interactive Heart -->
+        <div class="heart-section">
+            <button id="heart-btn">
+                <i class="fas fa-heart"></i>
+            </button>
+            <div id="heart-message">نور، تم میری زندگی کا سب سے خوبصورت تحفہ ہو! ❤️</div>
+        </div>
+
+        <!-- Message 2 -->
+        <div class="message-box">
+            <div class="message-title">
+                <i class="fas fa-star"></i>
+                میری معذرت
+            </div>
+            <div class="message-text">
+                میں <span class="highlight">اعتراف</span> کرتا ہوں کہ میں غلط تھا۔ میرے الفاظ، میرے رویے نے تمہیں <span class="highlight">تکلیف</span> پہنچائی۔ یہ سوچ کر میرے <span class="highlight">رونگٹے کھڑے</span> ہو جاتے ہیں کہ میں نے تمہیں دکھ دیا۔ تم تو وہ <span class="highlight">پھول</span> ہو جو کانٹوں میں بھی کھلتا ہے، اور میں نے اسی پھول کو <span class="highlight">مسل دیا</span>۔
+            </div>
+        </div>
+
+        <!-- 3D Scene -->
+        <div id="scene-3d"></div>
+
+        <!-- Message 3 -->
+        <div class="message-box">
+            <div class="message-title">
+                <i class="fas fa-hand-holding-heart"></i>
+                میرا وعدہ
+            </div>
+            <div class="message-text">
+                آج سے میں یہ <span class="highlight">عہد</span> کرتا ہوں کہ ہمیشہ تمہاری <span class="highlight">حفاظت</span> کروں گا، تمہاری <span class="highlight">خوشی</span> کا خیال رکھوں گا۔ تمہارا ہر <span class="highlight">غم</span> میرا غم ہوگا، تمہاری ہر <span class="highlight">مسکان</span> میری خوشی۔ تم صرف میری <span class="highlight">زندگی</span> نہیں، میری <span class="highlight">سانسوں</span> کا سہارا ہو۔
+            </div>
+        </div>
+
+        <!-- Final Apology -->
+        <div class="apology-section">
+            <button class="apology-btn" id="final-apology">
+                <i class="fas fa-heart-circle-check"></i>
+                معاف کر دو میری جان
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>DEVELOPER BY GC MEMBER WASSI KHAN</p>
+        <p class="signature">تمہارا ہمیشہ وفادار ❤️</p>
+    </div>
+
+    <!-- Confetti Canvas -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHearts() {
+            const container = document.getElementById('floating-hearts');
+            const hearts = ['❤️', '💖', '💝', '💕', '💓', '💗', '💘'];
+            
+            for (let i = 0; i < 40; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.fontSize = (Math.random() * 25 + 20) + 'px';
+                heart.style.animationDelay = Math.random() * 20 + 's';
+                heart.style.color = `rgba(255, ${Math.random() * 100 + 64}, ${Math.random() * 100 + 129}, ${Math.random() * 0.4 + 0.2})`;
+                container.appendChild(heart);
+            }
+        }
+
+        // Interactive Heart Messages
+        const heartMessages = [
+            "نور، تم میری زندگی کا سب سے خوبصورت تحفہ ہو! ❤️",
+            "تمہاری ہر بات میرے لیے حکم ہے! 😊",
+            "تم میرے دل کی رانی ہو! 👑",
+            "تمہاری مسکان میرے لیے دنیا کی سب سے قیمتی چیز ہے! 💎",
+            "تم میرے بغیر ادھوری ہو، میں تمہارے بغیر! 🌹",
+            "تم میری پہلی اور آخری محبت ہو! 💝",
+            "تمہاری خوشی میں میری خوشی ہے! ✨"
+        ];
+
+        let messageIndex = 0;
+        const heartBtn = document.getElementById('heart-btn');
+        const heartMessage = document.getElementById('heart-message');
+
+        heartBtn.addEventListener('click', function() {
+            heartMessage.style.opacity = '1';
+            heartMessage.innerHTML = heartMessages[messageIndex];
+            messageIndex = (messageIndex + 1) % heartMessages.length;
+            
+            // Create mini hearts
+            createMiniHearts();
+            
+            // Auto hide message after 4 seconds
+            setTimeout(() => {
+                heartMessage.style.opacity = '0';
+            }, 4000);
+        });
+
+        // Create mini hearts on click
+        function createMiniHearts() {
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.innerHTML = '❤️';
+                heart.style.position = 'fixed';
+                heart.style.left = (Math.random() * 100) + 'vw';
+                heart.style.top = '70%';
+                heart.style.fontSize = '25px';
+                heart.style.color = '#ff4081';
+                heart.style.zIndex = '1000';
+                heart.style.pointerEvents = 'none';
+                document.body.appendChild(heart);
+                
+                // Animate
+                gsap.to(heart, {
+                    y: -200,
+                    x: (Math.random() - 0.5) * 200,
+                    opacity: 0,
+                    duration: 1.5,
+                    onComplete: () => heart.remove()
+                });
+            }
+        }
+
+        // Final Apology Button
+        const finalBtn = document.getElementById('final-apology');
+        finalBtn.addEventListener('click', function() {
+            // Create confetti
+            createConfettiEffect();
+            
+            // Change button
+            finalBtn.innerHTML = '<i class="fas fa-heart-circle-check"></i> شکریہ میری پیاری! تم بہت بڑی ہو! ❤️';
+            finalBtn.style.background = 'linear-gradient(45deg, #00c853, #64dd17)';
+            
+            // Show success message
+            setTimeout(() => {
+                const messages = [
+                    "اللہ تمہیں سلامت رکھے میری جان! 🤗",
+                    "تم نے معاف کر دیا! میری زندگی بچ گئی! 💝",
+                    "آج سے میں اور تم، ہمیشہ کے لیے! ✨",
+                    "تم میری زندگی کی سب سے بڑی نعمت ہو! 🌟"
+                ];
+                const randomMsg = messages[Math.floor(Math.random() * messages.length)];
+                alert(randomMsg);
+            }, 1000);
+        });
+
+        // Confetti Effect
+        function createConfettiEffect() {
+            const canvas = document.getElementById('confetti-canvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            canvas.style.position = 'fixed';
+            canvas.style.top = '0';
+            canvas.style.left = '0';
+            canvas.style.zIndex = '1000';
+            canvas.style.pointerEvents = 'none';
+
+            const confetti = [];
+            const colors = ['#ff4081', '#ffeb3b', '#00bcd4', '#9c27b0', '#4caf50', '#ff9100'];
+            const shapes = ['❤️', '💖', '💕', '🌟', '✨', '🎉'];
+
+            // Create confetti pieces
+            for (let i = 0; i < 150; i++) {
+                confetti.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    r: Math.random() * 15 + 10,
+                    d: Math.random() * 5 + 2,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    shape: shapes[Math.floor(Math.random() * shapes.length)],
+                    tilt: Math.random() * 10 - 5
+                });
+            }
+
+            function drawConfetti() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                
+                confetti.forEach(p => {
+                    ctx.font = `${p.r}px Arial`;
+                    ctx.fillStyle = p.color;
+                    ctx.fillText(p.shape, p.x, p.y);
+                    
+                    // Update position
+                    p.y += p.d;
+                    p.x += Math.sin(p.y * 0.01) * 2;
+                    p.tilt += 0.1;
+                    
+                    // Reset if out of screen
+                    if (p.y > canvas.height) {
+                        p.y = -20;
+                        p.x = Math.random() * canvas.width;
+                    }
+                });
+                
+                requestAnimationFrame(drawConfetti);
+            }
+            
+            drawConfetti();
+            
+            // Remove after 6 seconds
+            setTimeout(() => {
+                canvas.style.display = 'none';
+            }, 6000);
+        }
+
+        // Simple 3D Heart Scene
+        function init3DScene() {
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            const container = document.getElementById('scene-3d');
+            
+            if (!container) return;
+            
+            renderer.setSize(container.clientWidth, container.clientHeight);
+            container.appendChild(renderer.domElement);
+            
+            // Add lights
+            const light1 = new THREE.DirectionalLight(0xff4081, 1);
+            light1.position.set(5, 5, 5);
+            scene.add(light1);
+            
+            const light2 = new THREE.DirectionalLight(0x00bcd4, 0.5);
+            light2.position.set(-5, -5, 5);
+            scene.add(light2);
+            
+            const ambientLight = new THREE.AmbientLight(0x404040);
+            scene.add(ambientLight);
+            
+            // Create heart geometry
+            const curve = new THREE.CubicBezierCurve3(
+                new THREE.Vector3(0, 0, 0),
+                new THREE.Vector3(1, 2, 0),
+                new THREE.Vector3(1, 3, 0),
+                new THREE.Vector3(0, 4, 0)
+            );
+            
+            const points = curve.getPoints(50);
+            const geometry = new THREE.BufferGeometry().setFromPoints(points);
+            
+            const material = new THREE.LineBasicMaterial({ color: 0xff4081 });
+            const heartLine = new THREE.Line(geometry, material);
+            scene.add(heartLine);
+            
+            // Add floating spheres
+            const spheres = [];
+            for (let i = 0; i < 30; i++) {
+                const size = Math.random() * 0.3 + 0.1;
+                const geometry = new THREE.SphereGeometry(size, 16, 16);
+                const material = new THREE.MeshPhongMaterial({ 
+                    color: Math.random() * 0xffffff,
+                    transparent: true,
+                    opacity: 0.7
+                });
+                const sphere = new THREE.Mesh(geometry, material);
+                
+                sphere.position.x = (Math.random() - 0.5) * 8;
+                sphere.position.y = (Math.random() - 0.5) * 8;
+                sphere.position.z = (Math.random() - 0.5) * 8;
+                
+                scene.add(sphere);
+                spheres.push({ 
+                    mesh: sphere, 
+                    speed: Math.random() * 0.02 + 0.01,
+                    angle: Math.random() * Math.PI * 2 
+                });
+            }
+            
+            camera.position.z = 8;
+            
+            // Animation loop
+            function animate() {
+                requestAnimationFrame(animate);
+                
+                heartLine.rotation.y += 0.01;
+                
+                spheres.forEach(sphere => {
+                    sphere.angle += sphere.speed;
+                    sphere.mesh.position.x = Math.cos(sphere.angle) * 3;
+                    sphere.mesh.position.z = Math.sin(sphere.angle) * 3;
+                    sphere.mesh.rotation.x += sphere.speed;
+                    sphere.mesh.rotation.y += sphere.speed;
+                });
+                
+                renderer.render(scene, camera);
+            }
+            
+            animate();
+            
+            // Handle resize
+            window.addEventListener('resize', () => {
+                camera.aspect = container.clientWidth / container.clientHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(container.clientWidth, container.clientHeight);
+            });
+        }
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+            setTimeout(init3DScene, 1000);
+            
+            // Auto type effect for first message
+            const firstMessage = "نور، تم میرے دل کی دھڑکن ہو...";
+            let i = 0;
+            const typingEffect = setInterval(() => {
+                if (i < firstMessage.length) {
+                    document.querySelector('.message-text').firstChild.textContent = firstMessage.substring(0, i+1);
+                    i++;
+                } else {
+                    clearInterval(typingEffect);
+                }
+            }, 100);
+        });
+    </script>
+</body>
+</html>
